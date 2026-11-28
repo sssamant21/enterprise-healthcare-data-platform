@@ -1,0 +1,47 @@
+{
+  "synthetic": true,
+  "events": [
+    {
+      "tenant": "A",
+      "id": "demo-1",
+      "version": 1,
+      "operation": "upsert",
+      "event_date": "2021-01-01"
+    },
+    {
+      "tenant": "B",
+      "id": "demo-1",
+      "version": 1,
+      "operation": "upsert",
+      "event_date": "2021-01-01"
+    },
+    {
+      "tenant": "A",
+      "id": "demo-1",
+      "version": 2,
+      "operation": "upsert",
+      "event_date": "2021-01-01"
+    },
+    {
+      "tenant": "A",
+      "id": "demo-1",
+      "version": 1,
+      "operation": "upsert",
+      "event_date": "2021-01-01"
+    },
+    {
+      "tenant": "A",
+      "id": "demo-1",
+      "version": 3,
+      "operation": "delete",
+      "event_date": "2021-01-01"
+    },
+    {
+      "tenant": "A",
+      "id": "demo-1",
+      "version": 2,
+      "operation": "upsert",
+      "event_date": "2021-01-01"
+    }
+  ]
+}
