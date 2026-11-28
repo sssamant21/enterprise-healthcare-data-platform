@@ -13,6 +13,8 @@ Canonical enterprise engineering reference architecture for a US healthcare data
 
 AWS-oriented, multi-tenant design. Data volume tiers over ten years: small <10 TB, medium 10–<50 TB, large 50–100 TB, enterprise >100 TB. Boundary at 50 TB is assigned to large as a proposed convention. Capacity depends on measured workloads and isolation needs, not volume alone.
 
+See [enterprise architecture](architecture/M02-reference-architecture.md) and [decision records](architecture/decisions.md).
+
 ## Project controls
 Use only synthetic data and isolated nonproduction tests. No PHI, customer secrets, paid provisioning or production deployments. No claims of HIPAA compliance or production readiness without independent approval and recorded evidence. Clinical decision support requires independent clinical validation.
 
