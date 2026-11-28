@@ -24,3 +24,5 @@ Each milestone delivers requirements, architecture, implementation/lab, controls
 | M18 | Sizing and FinOps |
 | M19 | DBRE/SRE, observability and HA/DR |
 | M20 | End-to-end acceptance |
+
+M01 supplements: [workload and traceability](business-requirements/M01-workloads-and-traceability.md), [runtime evidence](validation/M01-reference-runtime.md).
