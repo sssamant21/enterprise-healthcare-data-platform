@@ -5,7 +5,7 @@ Each milestone delivers requirements, architecture, implementation/lab, controls
 | ID | Scope |
 |---|---|
 | M01 | [Business requirements and use cases](business-requirements/M01-requirements.md) |
-| M02 | Enterprise architecture |
+| M02 | [Enterprise architecture](architecture/M02-reference-architecture.md) |
 | M03 | Canonical healthcare data model |
 | M04 | FHIR and interoperability |
 | M05 | EMPI |
