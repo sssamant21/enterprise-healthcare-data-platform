@@ -5,3 +5,5 @@
 For each test record milestone, revision, environment, synthetic fixture version, command, expected and actual result, timestamp, evidence location, reviewer and limitations. Separate static review, isolated runtime evidence, and independent production acceptance. Never fabricate evidence.
 
 2026-11-28 — [M01 reference runtime](M01-reference-runtime.md): 2/2 tests passed; platform acceptance pending.
+
+2026-11-28 — [M02 contract runtime](M02-contract-runtime.md): 5/5 local tests passed; all ten integration scenarios remain open.
