@@ -28,8 +28,6 @@ def apply(state, record, tenant):
     if record["entity_type"] == "Patient":
         if record["entity_id"] != record["patient_id"]:
             raise ValueError("patient identity mismatch")
-    elif not patient or patient["operation"] != "UPSERT":
-        raise ValueError("missing tenant patient")
     old = state.get(key)
     if old:
         if old["patient_id"] != record["patient_id"]:
@@ -43,6 +41,8 @@ def apply(state, record, tenant):
         if old["operation"] == "DELETE" and record["operation"] == "UPSERT":
             raise ValueError("explicit restoration required")
     if record["operation"] == "UPSERT":
+        if record["entity_type"] != "Patient" and (not patient or patient["operation"] != "UPSERT"):
+            raise ValueError("missing tenant patient")
         p = record["payload"]
         if record["entity_type"] == "Claim" and p["service_start"] > p["service_end"]:
             raise ValueError("reversed service period")
@@ -51,7 +51,37 @@ def apply(state, record, tenant):
     state[key] = copy.deepcopy(record)
     return "applied"
 
+def visible(state, tenant):
+    """Reference serving filter; not physical deletion or authorization."""
+    return [r for (t, _, _), r in state.items()
+            if t == tenant and r["operation"] == "UPSERT"
+            and state.get((tenant, "Patient", r["patient_id"]), {}).get("operation") == "UPSERT"]
+
 class Contract(unittest.TestCase):
+    def test_parent_deletion_suppresses_dependents(self):
+        state = {}
+        for r in records[:2]:
+            apply(state, r, "tenant-a")
+        apply(state, records[10], "tenant-b")
+        tombstone = dict(records[0], operation="DELETE", version=2)
+        del tombstone["payload"]
+        apply(state, tombstone, "tenant-a")
+        self.assertEqual(visible(state, "tenant-a"), [])
+        self.assertEqual(len(visible(state, "tenant-b")), 1)
+        with self.assertRaises(ValueError):
+            apply(state, dict(records[1], version=2), "tenant-a")
+
+    def test_child_tombstone_before_parent(self):
+        state = {}
+        tombstone = records[-1]
+        self.assertEqual(apply(state, tombstone, "tenant-a"), "applied")
+        self.assertEqual(apply(state, tombstone, "tenant-a"), "duplicate")
+        apply(state, records[0], "tenant-a")
+        self.assertEqual(apply(state, records[3], "tenant-a"), "stale")
+        with self.assertRaises(ValueError):
+            apply(state, dict(records[-2], version=4), "tenant-a")
+
+
     def test_schemas_and_fixtures(self):
         for schema in (envelope, domain):
             Draft202012Validator.check_schema(schema)
