@@ -29,4 +29,4 @@ M01 supplements: [workload and traceability](business-requirements/M01-workloads
 
 M02 supplements: [ADRs](architecture/decisions.md), [failure scenarios](architecture/M02-failure-scenarios.md), [runtime evidence](validation/M02-contract-runtime.md).
 
-M03 supplements: [storage mapping and reconciliation](data-model/M03-storage-mapping.md), [contract tests](tests/test_m03_contract.py), [synthetic fixtures](tests/m03-synthetic-records.json).
+M03 supplements: [storage mapping and reconciliation](data-model/M03-storage-mapping.md), [contract tests](tests/test_m03_contract.py), [synthetic fixtures](tests/m03-synthetic-records.json), [test dependencies](tests/requirements-m03.txt).
