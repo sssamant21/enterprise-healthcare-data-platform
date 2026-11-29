@@ -6,7 +6,7 @@ Drafted ≠ implemented ≠ validated ≠ accepted. Advance the next incomplete 
 |---|---|---|
 | M01 | Business requirements and use cases | Engineering baseline complete; reference tests 2/2 pass; acceptance pending |
 | M02 | Enterprise architecture | Engineering baseline complete; local contract tests 5/5 pass; integration acceptance pending |
-| M03 | Canonical healthcare data model | Pending |
+| M03 | Canonical healthcare data model | In progress; schemas, fixtures, contract tests and storage mapping committed; runtime pending |
 | M04 | FHIR and interoperability | Pending |
 | M05 | EMPI | Pending |
 | M06 | Ingestion and raw S3 lake | Pending |
