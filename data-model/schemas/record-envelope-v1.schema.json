@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tenant_id",
+    "entity_type",
+    "entity_id",
+    "patient_id",
+    "version",
+    "operation",
+    "effective_at",
+    "recorded_at",
+    "source_system",
+    "source_record_id",
+    "schema_version"
+  ],
+  "properties": {
+    "tenant_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "entity_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "patient_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_system": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "source_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "entity_type": {
+      "enum": [
+        "Patient",
+        "Encounter",
+        "Condition",
+        "Observation",
+        "Procedure",
+        "Medication",
+        "Claim",
+        "Document",
+        "Workflow",
+        "Consent"
+      ]
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "operation": {
+      "enum": [
+        "UPSERT",
+        "DELETE"
+      ]
+    },
+    "effective_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "recorded_at": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "Z$"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "payload": {
+      "type": "object",
+      "minProperties": 1
+    }
+  },
+  "if": {
+    "properties": {
+      "operation": {
+        "const": "DELETE"
+      }
+    }
+  },
+  "then": {
+    "not": {
+      "required": [
+        "payload"
+      ]
+    }
+  },
+  "else": {
+    "required": [
+      "payload"
+    ]
+  }
+}
