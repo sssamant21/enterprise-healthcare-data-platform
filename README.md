@@ -19,3 +19,5 @@ See [enterprise architecture](architecture/M02-reference-architecture.md) and [d
 Use only synthetic data and isolated nonproduction tests. No PHI, customer secrets, paid provisioning or production deployments. No claims of HIPAA compliance or production readiness without independent approval and recorded evidence. Clinical decision support requires independent clinical validation.
 
 See [master roadmap](MASTER-TOC.md), [milestone tracker](MILESTONES.md), [requirements](business-requirements/M01-requirements.md), and [validation log](validation/README.md) as they are added.
+
+M03 is in progress: [canonical model](data-model/M03-canonical-model.md), [storage mapping](data-model/M03-storage-mapping.md). Local contract runtime validation remains pending.
