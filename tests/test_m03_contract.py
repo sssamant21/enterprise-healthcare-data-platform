@@ -1,4 +1,4 @@
-"""Synthetic M03 contract tests; run from any directory with jsonschema==4.23.0."""
+"""Synthetic M03 contract tests; install jsonschema[format]==4.23.0."""
 import copy
 import json
 import unittest
@@ -81,6 +81,13 @@ class Contract(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply(state, dict(records[-2], version=4), "tenant-a")
 
+
+    def test_required_format_checkers(self):
+        # jsonschema silently ignores formats without installed checkers.
+        checker = validator.format_checker
+        for name, invalid in [("date", "2025-02-30"), ("date-time", "2025-02-30T00:00:00Z")]:
+            self.assertIn(name, checker.checkers)
+            self.assertFalse(checker.conforms(invalid, name))
 
     def test_schemas_and_fixtures(self):
         for schema in (envelope, domain):
