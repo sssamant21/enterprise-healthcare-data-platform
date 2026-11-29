@@ -1,0 +1,261 @@
+[
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Patient",
+    "entity_id": "p1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Patient1",
+    "schema_version": "1.0",
+    "payload": {
+      "birth_date": "1980-01-01",
+      "identifiers": [
+        {
+          "system": "urn:synthetic",
+          "value": "P1"
+        }
+      ]
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Encounter",
+    "entity_id": "encounter1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Encounter1",
+    "schema_version": "1.0",
+    "payload": {
+      "type": "outpatient",
+      "start": "2025-01-01T00:00:00Z",
+      "status": "finished"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Condition",
+    "entity_id": "condition1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Condition1",
+    "schema_version": "1.0",
+    "payload": {
+      "coding": {
+        "system": "urn:synthetic",
+        "code": "C1",
+        "version": "1"
+      },
+      "onset": "2025-01-01T00:00:00Z",
+      "status": "active"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Observation",
+    "entity_id": "observation1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Observation1",
+    "schema_version": "1.0",
+    "payload": {
+      "coding": {
+        "system": "urn:synthetic",
+        "code": "O1",
+        "version": "1"
+      },
+      "value": "12.5",
+      "unit": "synthetic-unit"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Procedure",
+    "entity_id": "procedure1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Procedure1",
+    "schema_version": "1.0",
+    "payload": {
+      "coding": {
+        "system": "urn:synthetic",
+        "code": "P1",
+        "version": "1"
+      },
+      "performed_at": "2025-01-01T00:00:00Z",
+      "status": "completed"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Medication",
+    "entity_id": "medication1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Medication1",
+    "schema_version": "1.0",
+    "payload": {
+      "coding": {
+        "system": "urn:synthetic",
+        "code": "M1",
+        "version": "1"
+      },
+      "dose": "5",
+      "status": "active"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Claim",
+    "entity_id": "claim1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Claim1",
+    "schema_version": "1.0",
+    "payload": {
+      "service_start": "2025-01-01",
+      "service_end": "2025-01-02",
+      "currency": "USD",
+      "amount": "12.50"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Document",
+    "entity_id": "document1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Document1",
+    "schema_version": "1.0",
+    "payload": {
+      "media_type": "application/pdf",
+      "object_version": "synthetic-v1",
+      "checksum": "0000000000000000000000000000000000000000000000000000000000000000",
+      "object_key": "tenant-a/synthetic/doc1"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Workflow",
+    "entity_id": "workflow1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Workflow1",
+    "schema_version": "1.0",
+    "payload": {
+      "state": "open",
+      "assigned_role": "synthetic-reviewer"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Consent",
+    "entity_id": "consent1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Consent1",
+    "schema_version": "1.0",
+    "payload": {
+      "purpose": "synthetic-treatment",
+      "scope": "clinical",
+      "decision": "DENY",
+      "start": "2025-01-01T00:00:00Z"
+    }
+  },
+  {
+    "tenant_id": "tenant-b",
+    "entity_type": "Patient",
+    "entity_id": "p1",
+    "patient_id": "p1",
+    "version": 1,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-01-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Patient1",
+    "schema_version": "1.0",
+    "payload": {
+      "birth_date": "1980-01-01",
+      "identifiers": [
+        {
+          "system": "urn:synthetic",
+          "value": "P1"
+        }
+      ]
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Observation",
+    "entity_id": "observation1",
+    "patient_id": "p1",
+    "version": 2,
+    "operation": "UPSERT",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-02-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Observation1",
+    "schema_version": "1.0",
+    "payload": {
+      "coding": {
+        "system": "urn:synthetic",
+        "code": "O1",
+        "version": "1"
+      },
+      "value": "13.5",
+      "unit": "synthetic-unit"
+    }
+  },
+  {
+    "tenant_id": "tenant-a",
+    "entity_type": "Observation",
+    "entity_id": "observation1",
+    "patient_id": "p1",
+    "version": 3,
+    "operation": "DELETE",
+    "effective_at": "2025-01-01T00:00:00Z",
+    "recorded_at": "2026-03-01T00:00:00Z",
+    "source_system": "synthetic",
+    "source_record_id": "Observation1",
+    "schema_version": "1.0"
+  }
+]
