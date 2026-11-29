@@ -26,3 +26,5 @@ Each milestone delivers requirements, architecture, implementation/lab, controls
 | M20 | End-to-end acceptance |
 
 M01 supplements: [workload and traceability](business-requirements/M01-workloads-and-traceability.md), [runtime evidence](validation/M01-reference-runtime.md).
+
+M02 supplements: [ADRs](architecture/decisions.md), [failure scenarios](architecture/M02-failure-scenarios.md), [runtime evidence](validation/M02-contract-runtime.md).
