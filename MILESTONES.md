@@ -5,7 +5,7 @@ Drafted ≠ implemented ≠ validated ≠ accepted. Advance the next incomplete 
 | ID | Scope | Status |
 |---|---|---|
 | M01 | Business requirements and use cases | Engineering baseline complete; reference tests 2/2 pass; acceptance pending |
-| M02 | Enterprise architecture | In progress — architecture and ADR draft |
+| M02 | Enterprise architecture | Engineering baseline complete; local contract tests 5/5 pass; integration acceptance pending |
 | M03 | Canonical healthcare data model | Pending |
 | M04 | FHIR and interoperability | Pending |
 | M05 | EMPI | Pending |
@@ -25,4 +25,4 @@ Drafted ≠ implemented ≠ validated ≠ accepted. Advance the next incomplete 
 | M19 | DBRE/SRE, observability and HA/DR | Pending |
 | M20 | End-to-end acceptance | Pending |
 
-Next: M02 architecture contract tests, failure scenarios and evidence. M01 stakeholder approvals and platform acceptance remain open; see [runtime evidence](validation/M01-reference-runtime.md). No production acceptance claimed.
+Next: M03 canonical healthcare data model. M02 integration scenarios AV-01–10 and independent architecture approval remain open; see [M02 evidence](validation/M02-contract-runtime.md). M01 stakeholder approvals and platform acceptance remain open; see [runtime evidence](validation/M01-reference-runtime.md). No production acceptance claimed.
