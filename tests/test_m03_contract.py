@@ -16,7 +16,11 @@ envelope = load(SCHEMAS / "record-envelope-v1.schema.json")
 domain = load(SCHEMAS / "domain-record-v1.schema.json")
 domain["$id"] = BASE + "domain-record-v1.schema.json"
 registry = Registry().with_resource(BASE + "record-envelope-v1.schema.json", Resource.from_contents(envelope))
-validator = Draft202012Validator(domain, registry=registry, format_checker=FormatChecker())
+checker = FormatChecker()
+for name, invalid in [("date", "2025-02-30"), ("date-time", "2025-02-30T00:00:00Z")]:
+    if name not in checker.checkers or checker.conforms(invalid, name):
+        raise RuntimeError(f"Required format validation unavailable: {name}")
+validator = Draft202012Validator(domain, registry=registry, format_checker=checker)
 records = load(ROOT / "tests" / "m03-synthetic-records.json")
 
 def apply(state, record, tenant):
@@ -70,6 +74,18 @@ class Contract(unittest.TestCase):
         self.assertEqual(len(visible(state, "tenant-b")), 1)
         with self.assertRaises(ValueError):
             apply(state, dict(records[1], version=2), "tenant-a")
+
+    def test_patient_tombstone_before_parent(self):
+        state = {}
+        tombstone = dict(records[0], operation="DELETE", version=2)
+        del tombstone["payload"]
+        self.assertEqual(apply(state, tombstone, "tenant-a"), "applied")
+        self.assertEqual(apply(state, records[0], "tenant-a"), "stale")
+        with self.assertRaises(ValueError):
+            apply(state, dict(records[0], version=3), "tenant-a")
+        with self.assertRaises(ValueError):
+            apply(state, records[1], "tenant-a")
+        self.assertEqual(visible(state, "tenant-a"), [])
 
     def test_child_tombstone_before_parent(self):
         state = {}
