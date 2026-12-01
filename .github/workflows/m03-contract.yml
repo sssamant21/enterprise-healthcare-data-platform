@@ -1,0 +1,28 @@
+name: M03 synthetic contract validation
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install and verify declared dependency
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r tests/requirements-m03.txt
+          .venv/bin/python -m pip check
+          .venv/bin/python -c "from importlib.metadata import version; assert version('jsonschema') == '4.23.0'"
+      - name: Record environment and execute synthetic contracts
+        run: |
+          git rev-parse HEAD
+          .venv/bin/python --version
+          .venv/bin/python -m pip freeze
+          .venv/bin/python -m unittest discover -s tests -p test_m03_contract.py -v
